@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halloween în Irlanda 🎃</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#12061f;
+}
+.scene{
+  position:fixed;inset:0;overflow:hidden;
+  background:
+    radial-gradient(circle at 76% 18%,rgba(255,190,65,.95) 0 5%,rgba(255,140,30,.22) 6%,transparent 16%),
+    linear-gradient(#16082a 0%,#301052 52%,#0c1220 100%);
+}
+.scene:before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 12% 15%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 25% 31%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 45% 12%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 67% 28%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 91% 12%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 84% 42%,#fff 0 1px,transparent 2px);
+  background-size:160px 140px,210px 190px,240px 170px,180px 210px,230px 160px,190px 180px;
+  opacity:.65;
+}
+.moon{
+  position:absolute;width:145px;height:145px;border-radius:50%;
+  right:10%;top:8%;background:#ffd978;
+  box-shadow:0 0 45px #ffbd3c99;
+}
+.moon:after{
+  content:"";position:absolute;width:145px;height:145px;border-radius:50%;
+  left:25px;top:-8px;background:#24103d;
+}
+.hill{
+  position:absolute;left:-10%;right:-10%;bottom:-18%;
+  height:45%;background:#070a12;border-radius:50% 50% 0 0/35% 35% 0 0;
+}
+.tree{position:absolute;bottom:15%;width:0;height:0;border-left:70px solid transparent;border-right:70px solid transparent;border-bottom:190px solid #080a11}
+.tree:after{content:"";position:absolute;left:-55px;top:130px;width:110px;height:15px;background:#080a11;box-shadow:-30px 35px 0 #080a11,35px 65px 0 #080a11}
+.tree.t1{left:5%;transform:scale(.75)}
+.tree.t2{right:5%;transform:scale(1.05)}
+.pumpkin{
+  position:absolute;bottom:8%;left:13%;font-size:62px;filter:drop-shadow(0 0 12px #ff8b22);
+}
+.bats{position:absolute;top:15%;left:16%;font-size:28px;letter-spacing:30px}
+.card{
+  position:relative;z-index:5;width:min(92vw,620px);min-height:440px;
+  padding:42px 28px;text-align:center;border-radius:30px;
+  background:rgba(18,7,31,.78);border:1px solid rgba(255,164,47,.4);
+  box-shadow:0 25px 80px #0009,0 0 45px #ff8b2220;
+  backdrop-filter:blur(9px);
+}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0 0 15px}
+p{font-size:19px;color:#eee;line-height:1.5;margin:0 0 28px}
+.ghost{font-size:65px;animation:float 2.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.buttons{height:125px;position:relative;display:flex;justify-content:center;align-items:center;gap:32px}
+button{
+  border:0;border-radius:999px;padding:15px 34px;font-size:18px;font-weight:800;
+  cursor:pointer;font-family:inherit;transition:.2s;
+}
+#yes{
+  position:absolute;
+  left:calc(50% - 105px);
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:linear-gradient(135deg,#ffb52e,#ff7a18);
+  color:#241006;
+  box-shadow:0 8px 28px #ff8b2244;
+}
+#yes:hover{transform:translate(-50%,-50%) scale(1.08)}
+#no{
+  position:absolute;
+  left:calc(50% + 105px);
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:#151522;color:#ddd;border:1px solid #555;
+}
+.hidden{display:none!important}
+.choice{animation:appear .5s ease}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.final h2{font-size:48px;color:#ffae2f;margin:15px 0}
+.beer{font-size:85px;filter:drop-shadow(0 0 15px #ff9d22);margin:5px}
+#selected{color:#ffca68;font-weight:700}
+@media(max-width:500px){.card{padding:34px 20px;min-height:470px}.moon{width:110px;height:110px}.moon:after{width:110px;height:110px}.tree{bottom:10%}}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="moon"></div>
+  <div class="bats">🦇 🦇</div>
+  <div class="tree t1"></div>
+  <div class="tree t2"></div>
+  <div class="pumpkin">🎃</div>
+  <div class="hill"></div>
+</div>
+
+<main class="card">
+  <section id="question">
+    <div class="ghost">👻</div>
+    <h1>Are you coming to Ireland<br>for Halloween? 🎃</h1>
+    <p>I have a very important question for you... 👀</p>
+    <div class="buttons">
+      <button id="yes">YES 🎃</button>
+      <button id="no">NO 👻</button>
+    </div>
+  </section>
+
+  <section id="final" class="hidden choice final">
+    <div class="ghost">🎃</div>
+    <h2>Congratulations! 🥳</h2>
+    <div class="beer">🍺</div>
+    <p>For this, we're having a <strong style="color:#ffb52e">Guinness</strong>! 🇮🇪</p>
+    <p id="selected"></p>
+  </section>
+</main>
+
+<script>
+const no=document.getElementById('no');
+const area=document.querySelector('.buttons');
+
+function runAway(){
+  const a=area.getBoundingClientRect(), b=no.getBoundingClientRect();
+  const x=5+Math.random()*Math.max(5,a.width-b.width-5);
+  const y=5+Math.random()*Math.max(5,a.height-b.height-5);
+  no.style.left=x+'px'; no.style.top=y+'px'; no.style.transform='none';
+}
+no.addEventListener('mouseenter',runAway);
+no.addEventListener('touchstart',e=>{e.preventDefault();runAway()},{passive:false});
+no.addEventListener('click',e=>{e.preventDefault();runAway()});
+
+document.getElementById('yes').onclick=()=>{
+  document.getElementById('question').classList.add('hidden');
+  document.getElementById('final').classList.remove('hidden');
+};
+</script>
+</body>
+</html>
